@@ -3,29 +3,105 @@ const bookingUrl = "https://alexandrithaus.sviigo.site";
 // Temporary package data from Figma
 const offers = [
   {
-    id: 1,
-    title: "Bikini & Achseln",
-    description: "Zwei Zonen in einem Paket",
-    price: "ab €89",
-    image: "/images/offers/bikini-achseln.webp",
-    popular: true,
+    "id": 1,
+    "title": "Gesicht (3 Zonen)",
+    "description": "Oberlippe · Kinn · eine weitere Gesichtszone nach Wahl",
+    "price": "ab €70",
+    "image": "/images/offers/gesicht.webp",
+    "popular": true,
+    "badge": "BESTSELLER",
+    "regularPrice": "€100"
   },
   {
-    id: 2,
-    title: "Gesicht (3 Zonen)",
-    description: "",
-    price: "ab €70",
-    image: "/images/offers/gesicht.webp",
-    popular: false,
+    "id": 2,
+    "title": "Intim & Achseln",
+    "description": "Intimbereich komplett (inkl. Pofalte und Bikinilinie) · Achseln",
+    "price": "ab €119",
+    "image": "/images/offers/intim-achseln.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€170"
   },
   {
-    id: 3,
-    title: "Intim komplett + Achseln + Unterschenkel",
-    description: "",
-    price: "ab €190",
-    image: "/images/offers/intim-komplett.webp",
-    popular: false,
+    "id": 3,
+    "title": "Intim, Achseln & Unterschenkel",
+    "description": "Intimbereich komplett · Achseln · Unterschenkel (inkl. Knie)",
+    "price": "ab €189",
+    "image": "/images/offers/intim-achseln-unterschenkel.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€270"
   },
+  {
+    "id": 4,
+    "title": "Intim, Achseln & Beine komplett",
+    "description": "Intimbereich komplett · Achseln · Beine komplett (inkl. Zehen)",
+    "price": "ab €238",
+    "image": "/images/offers/intim-achseln-beine.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€340"
+  },
+  {
+    "id": 5,
+    "title": "Ganzkörper",
+    "description": "Haarentfernung am gesamten Körper",
+    "price": "ab €420",
+    "image": "/images/offers/ganzkoerper.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€600"
+  },
+  {
+    "id": 6,
+    "title": "Bartkontur, Halskontur & Achseln",
+    "description": "Bartkontur · Halskontur · Achseln",
+    "price": "ab €119",
+    "image": "/images/offers/maenner-bartkontur.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€170"
+  },
+  {
+    "id": 7,
+    "title": "Intim & Achseln",
+    "description": "Intimbereich komplett (inkl. Pofalte) · Achseln",
+    "price": "ab €140",
+    "image": "/images/offers/maenner-intim-achseln.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€200"
+  },
+  {
+    "id": 8,
+    "title": "Oberkörper",
+    "description": "Achseln · Brust · Bauch",
+    "price": "ab €154",
+    "image": "/images/offers/maenner-oberkoerper.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€220"
+  },
+  {
+    "id": 9,
+    "title": "Oberkörper + Rücken",
+    "description": "Achseln · Brust · Bauch · Rücken komplett",
+    "price": "ab €259",
+    "image": "/images/offers/maenner-oberkoerper-ruecken.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€370"
+  },
+  {
+    "id": 10,
+    "title": "Ganzkörper",
+    "description": "Haarentfernung am gesamten Körper",
+    "price": "ab €525",
+    "image": "/images/offers/maenner-ganzkoerper.webp",
+    "popular": false,
+    "badge": "",
+    "regularPrice": "€750"
+  }
 ];
 ---
 
@@ -37,7 +113,7 @@ const offers = [
       <span class="offers-label">PAKETANGEBOTE</span>
 
       <h2>
-        Unsere beliebten
+        Unsere beliebtesten
         <span>Behandlungspakete</span>
       </h2>
 
@@ -87,7 +163,7 @@ const offers = [
               <span
                 class:list={["offer-badge", { "badge-hidden": !offer.popular }]}
               >
-                BELIEBT
+                {offer.badge}
               </span>
 
               <div class="offer-description">
@@ -96,7 +172,7 @@ const offers = [
               </div>
 
               <div class="offer-bottom">
-                <span class="offer-price">{offer.price}</span>
+                <div class="offer-prices"><span class="offer-price">{offer.price}</span>{offer.regularPrice && <small>Regulärer Preis {offer.regularPrice}</small>}</div>
 
                 <a
                   href={bookingUrl}
@@ -121,11 +197,11 @@ const offers = [
           type="button"
           aria-label="Vorherige Angebote"
         >
-          ←
+          ‹
         </button>
 
         <button class="offers-next" type="button" aria-label="Weitere Angebote">
-          →
+          ›
         </button>
       </div>
     </div>
@@ -919,5 +995,45 @@ const offers = [
       color: white;
       border-color: var(--color-rose);
     }
+  }
+  /* Updated desktop design; tablet/mobile remain provisional. */
+  .offer-prices { display: flex; flex-direction: column; }
+  .offer-prices small { font-size: 11px; color: var(--color-text); }
+  @media (min-width: 1101px) {
+    .combination-offers { padding-block: 36px; }
+    .combination-offers::before { display: none; }
+    .offers-inner { min-height: 0; grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr); gap: 32px; }
+    .offers-label { color: #a48749; }
+    .offers-content { display: flex; flex-direction: column; }
+    .offers-navigation { order: -1; margin: 0 0 6px; }
+    .offers-navigation button { width: 34px; height: 34px; background: var(--color-rose); color: white; border-color: var(--color-rose); }
+    .offers-navigation button:disabled { background: white; color: var(--color-rose); opacity: .65; }
+    .offers-list { gap: 24px; }
+    .offer-card { flex-basis: calc((100% - 24px) / 2); min-width: 0; min-height: 260px; padding: 12px; gap: 8px; box-shadow: none; }
+    .offer-card:not(.offer-popular), .offer-popular { background: linear-gradient(135deg,#fff,#f8eded); }
+    .offer-image { height: auto; aspect-ratio: 662 / 328; }
+    .offer-badge { top: 18px; left: 18px; }
+    .offer-description h3 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0; }
+    .offer-description p { color: var(--color-text); }
+    .offer-price { font-size: 24px; }
+    .offer-booking { min-width: 44%; text-transform: uppercase; font-size: 12px; box-shadow: 0 2px 4px #0002; }
+  }
+  @media (max-width: 700px) {
+    .offers-list { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .offer-card { flex: 0 0 100%; }
+    .offers-navigation { display: flex; }
+  }
+  /* Final desktop price and visual refinements. */
+  @media (min-width: 1101px) {
+    .offers-intro h2 { font-size: clamp(36px, 3.2vw, 46px); }
+    .offers-button { max-width: 440px; min-height: 52px; box-shadow: 0 3px 6px rgb(0 0 0 / 14%); }
+    .offers-navigation button:disabled { opacity: 1; background: white; color: var(--color-rose); border-color: var(--color-rose); }
+    .offer-prices { gap: 0; line-height: 1.15; }
+    .offer-prices small { font-size: 11px; }
+    .offer-booking { min-width: 52%; min-height: 36px; box-shadow: 0 3px 6px rgb(0 0 0 / 18%); }
+    .offer-bottom { align-items: center; }
+  }
+  @media (max-width: 1100px) {
+    .offer-prices small { font-size: 10px; }
   }
 </style>
