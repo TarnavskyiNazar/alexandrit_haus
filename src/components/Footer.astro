@@ -7,7 +7,7 @@ const contact = {
   phone: "+49 160 97759517",
   instagram: "https://www.instagram.com/alexandrithaus/",
   whatsapp: "https://wa.me/4916097759517",
-  tiktok: "",
+  tiktok: "https://www.tiktok.com/@alexandrithaus",
 };
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -90,7 +90,10 @@ const currentYear = new Date().getFullYear();
 
       <div class="footer-brand">
         <a href="/" class="footer-logo">
-          <img src="/images/footer/logo-stacked.svg" alt="AlexandritHaus – Laser & Beauty" />
+          <img
+            src="/images/footer/logo-stacked.svg"
+            alt="AlexandritHaus – Laser & Beauty"
+          />
         </a>
       </div>
 
@@ -190,7 +193,7 @@ const currentYear = new Date().getFullYear();
                   },
                 ]}
               >
-                <a href={item.href}>{item.label}</a>
+                <a href={`/${item.href}`}>{item.label}</a>
               </li>
             ))}
           </ul>
@@ -248,6 +251,9 @@ const currentYear = new Date().getFullYear();
         <a href="/impressum">Impressum</a>
         <a href="/datenschutz">Datenschutz</a>
         <a href="/agb">AGB</a>
+        <button type="button" class="footer-cookie-settings" data-cookie="settings">
+          Cookie-Einstellungen
+        </button>
       </nav>
 
       <a href="#" class="footer-back-top">
@@ -830,5 +836,28 @@ const currentYear = new Date().getFullYear();
     .footer a {
       transition: none;
     }
+  }
+  .footer-cookie-settings {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--color-text, #65464a);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .footer-cookie-settings:hover {
+    color: #a96075;
+  }
+  @media (max-width: 1100px) {
+    .footer-cookie-settings { font-size: 14px; }
+  }
+  @media (max-width: 700px) {
+    .footer-cookie-settings { font-size: 12px; }
+  }
+  @media (max-width: 360px) {
+    .footer-cookie-settings { font-size: 11px; }
   }
 </style>

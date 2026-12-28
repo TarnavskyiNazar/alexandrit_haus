@@ -1,0 +1,46 @@
+---
+import Header from '../components/header/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import '../styles/global.css';
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | AlexandritHaus</title>
+    <meta name="description" content={`${title} – AlexandritHaus – Laser & Beauty`} />
+  </head>
+  <body>
+    <Header />
+    <main class="legal-page">
+      <div class="legal-inner">
+        <a class="legal-back" href="/">← &nbsp; Zurück zur Startseite</a>
+        <p class="legal-label">Rechtliches</p>
+        <h1>{title}</h1>
+        <article class="legal-card"><slot /></article>
+      </div>
+    </main>
+    <Footer />
+    <CookieConsent />
+  </body>
+</html>
+<style>
+  .legal-page { background: #fff8f7; padding: 140px 40px 100px; color: var(--color-heading, #250702); }
+  .legal-inner { max-width: 1200px; margin: auto; }
+  .legal-back { display: inline-block; font-size: 14px; color: #65464a; margin-bottom: 36px; text-decoration: underline; text-underline-offset: 3px; }
+  .legal-label { text-transform: uppercase; letter-spacing: 3px; color: #92733d; font-size: 16px; margin: 0 0 12px; }
+  h1 { font-family: var(--font-heading, 'Prata', serif); font-size: clamp(30px, 4vw, 52px); font-weight: 400; line-height: 1.25; letter-spacing: 3px; max-width: 850px; margin: 0 0 32px; overflow-wrap: anywhere; }
+  .legal-card { box-sizing: border-box; width: 100%; max-width: 650px; background: white; border: 1px solid #d9c9c9; border-radius: 12px; padding: 36px 40px; font-family: var(--font-body, 'Manrope', sans-serif); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+  .legal-card :global(h2), .legal-card :global(h3) { font-family: var(--font-body, 'Manrope', sans-serif); font-size: 15px; font-weight: 600; line-height: 1.5; margin: 28px 0 10px; }
+  .legal-card :global(h2:first-child), .legal-card :global(p:first-child) { margin-top: 0; }
+  .legal-card :global(p) { margin: 0 0 10px; white-space: pre-line; }
+  .legal-card :global(ul) { list-style: disc; padding-left: 22px; margin: 8px 0 16px; }
+  .legal-card :global(a) { color: #87495e; text-decoration: underline; }
+  .legal-card :global(.legal-date) { margin-top: 28px; font-size: 13px; }
+  @media(max-width: 1100px) { .legal-page { padding: 110px 30px 64px; } }
+  @media(max-width: 700px) { .legal-page { padding: 95px 20px 48px; } .legal-card { padding: 24px 18px; font-size: 14px; } h1 { letter-spacing: 1px; margin-bottom: 24px; } .legal-back { margin-bottom: 24px; } }
+</style>

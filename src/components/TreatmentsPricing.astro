@@ -14,215 +14,231 @@ type Treatment = {
 };
 type Group = { name: string; treatments: Treatment[] };
 type Category = { id: string; title: string; groups: Group[] };
-// Women’s prices and durations transcribed from desktop Figma; confirm before launch.
+// Laser prices and placeholder durations from desktop Figma; confirm before launch.
 const categories: Category[] = [
   {
-    id: "laser",
-    title: "Laser-Haarentfernung",
-    groups: [
-      {
-        name: "Gesicht",
-        treatments: [
-          { zone: "Oberlippe / Wangen / Koteletten / Stirn", duration: "5 Min.", price: "40 €", introductoryPrice: "28 €" },
-          { zone: "Kinn / Hals", duration: "5 Min.", price: "45 €", introductoryPrice: "32 €" },
-        ],
-      },
-      {
-        name: "Körper",
-        treatments: [
-          { zone: "Unterarme / Oberarme (inkl. Ellenbogen) / Bauch", duration: "5 Min.", price: "80 €", introductoryPrice: "56 €" },
-          { zone: "Arme komplett (inkl. Finger)", duration: "5 Min.", price: "135 €", introductoryPrice: "94 €" },
-        ],
-      },
-      {
-        name: "Intimbereich",
-        treatments: [
-          { zone: "Achseln / Klassische Bikinizone", duration: "5 Min.", price: "60 €", introductoryPrice: "42 €" },
-          { zone: "Bikini komplett (inkl. Pofalte und der Mittellinie)", duration: "5 Min.", price: "135 €", introductoryPrice: "94 €" },
-        ],
-      },
-      {
-        name: "Beine",
-        treatments: [
-          { zone: "Unterschenkel (inkl. Knie) / Rücken", duration: "5 Min.", price: "100 €", introductoryPrice: "70 €" },
-          { zone: "Beine komplett (inkl. Zehen)", duration: "5 Min.", price: "180 €", introductoryPrice: "126 €" },
-        ],
-      },
-      {
-        name: "Paketangebote",
-        treatments: [
-          {
-            zone: "Bikini & Achseln",
-            duration: "Auf Anfrage",
-            price: "ab 89 €",
-            demo: true,
-          },
-          {
-            zone: "Gesicht (3 Zonen)",
-            duration: "Auf Anfrage",
-            price: "ab 70 €",
-            demo: true,
-          },
-          {
-            zone: "Intim komplett + Achseln + Unterschenkel",
-            duration: "Auf Anfrage",
-            price: "ab 190 €",
-            demo: true,
-          },
-        ],
-      },
-      {
-        name: "Männerbehandlungen",
-        treatments: [
-          {
-            zone: "GESICHT 3 Gesichtsbereiche (Oberlippe, Kinn, Wangen)",
-            duration: "30 Min.",
-            price: "140 €",
-          },
-          {
-            zone: "BART + HALSKONTUR + ACHSELN",
-            duration: "45 Min.",
-            price: "170 €",
-          },
-          {
-            zone: "Rücken komplett + Achseln",
-            duration: "60 Min.",
-            price: "180 €",
-          },
-          {
-            zone: "SET 2 Achseln + Brust + Bauch",
-            duration: "50 Min.",
-            price: "220 €",
-          },
-          {
-            zone: "SET 3 Achseln + Brust + Bauch + Rücken komplett",
-            duration: "90 Min.",
-            price: "370 €",
-          },
-          {
-            zone: "SET 1+ Intim komplett + Achseln",
-            duration: "45 Min.",
-            price: "200 €",
-          },
-          {
-            zone: "SET 2+ Intim komplett + Achseln + Brust + Bauch",
-            duration: "80 Min.",
-            price: "390 €",
-          },
-          {
-            zone: "SET 3+ Intim komplett + Achseln + Brust + Bauch + Rücken komplett",
-            duration: "120 Min.",
-            price: "500 €",
-          },
-          {
-            zone: "GANZKÖRPER",
-            duration: "210 Min.",
-            price: "700 €",
-          },
-          {
-            zone: "Stirn",
-            duration: "15 Min.",
-            price: "60 €",
-          },
-          {
-            zone: "Oberlippe",
-            duration: "15 Min.",
-            price: "60 €",
-          },
-          {
-            zone: "Koteletten",
-            duration: "15 Min.",
-            price: "60 €",
-          },
-          {
-            zone: "Wangen",
-            duration: "15 Min.",
-            price: "60 €",
-          },
-          {
-            zone: "Kinn",
-            duration: "15 Min.",
-            price: "70 €",
-          },
-          {
-            zone: "Hals",
-            duration: "15 Min.",
-            price: "70 €",
-          },
-          {
-            zone: "Achseln",
-            duration: "15 Min.",
-            price: "70 €",
-          },
-          {
-            zone: "Brust",
-            duration: "15 Min.",
-            price: "70 €",
-          },
-          {
-            zone: "Oberarme",
-            duration: "30 Min.",
-            price: "80 €",
-          },
-          {
-            zone: "Unterarme",
-            duration: "30 Min.",
-            price: "80 €",
-          },
-          {
-            zone: "Arme komplett inkl. Finger",
-            duration: "45 Min.",
-            price: "135 €",
-          },
-          {
-            zone: "Bauch",
-            duration: "30 Min.",
-            price: "80 €",
-          },
-          {
-            zone: "Rücken oben",
-            duration: "30 Min.",
-            price: "80 €",
-          },
-          {
-            zone: "Rücken unten",
-            duration: "30 Min.",
-            price: "80 €",
-          },
-          {
-            zone: "Rücken komplett",
-            duration: "45 Min.",
-            price: "140 €",
-          },
-          {
-            zone: "Bikinizone klassisch",
-            duration: "20 Min.",
-            price: "70 €",
-          },
-          {
-            zone: "Intim komplett",
-            duration: "30 Min.",
-            price: "200 €",
-          },
-          {
-            zone: "Oberschenkel (inkl. Knie)",
-            duration: "45 Min.",
-            price: "110 €",
-          },
-          {
-            zone: "Waden (inkl. Knie)",
-            duration: "30 Min.",
-            price: "110 €",
-          },
-          {
-            zone: "Beine komplett",
-            duration: "60 Min.",
-            price: "200 €",
-          },
-        ],
-      },
-    ],
-  },
+  "id": "laser",
+  "title": "Laser-Haarentfernung",
+  "groups": [
+    {
+      "name": "Einzelzonen",
+      "treatments": [
+        {
+          "zone": "Oberlippe / Wangen / Koteletten / Stirn",
+          "duration": "5 Min.",
+          "price": "40 €",
+          "introductoryPrice": "28 €"
+        },
+        {
+          "zone": "Kinn / Hals",
+          "duration": "5 Min.",
+          "price": "45 €",
+          "introductoryPrice": "32 €"
+        },
+        {
+          "zone": "Achseln / Klassische Bikinizone",
+          "duration": "5 Min.",
+          "price": "60 €",
+          "introductoryPrice": "42 €"
+        },
+        {
+          "zone": "Unterarme / Oberarme (inkl. Ellenbogen) / Bauch",
+          "duration": "5 Min.",
+          "price": "80 €",
+          "introductoryPrice": "56 €"
+        },
+        {
+          "zone": "Unterschenkel (inkl. Knie) / Rücken",
+          "duration": "5 Min.",
+          "price": "100 €",
+          "introductoryPrice": "70 €"
+        }
+      ]
+    },
+    {
+      "name": "Paketangebote",
+      "treatments": [
+        {
+          "zone": "Arme komplett (inkl. Finger)",
+          "duration": "5 Min.",
+          "price": "135 €",
+          "introductoryPrice": "94 €"
+        },
+        {
+          "zone": "Bikini komplett (inkl. Pofalte und der Mittellinie)",
+          "duration": "5 Min.",
+          "price": "135 €",
+          "introductoryPrice": "94 €"
+        },
+        {
+          "zone": "Beine komplett (inkl. Zehen)",
+          "duration": "5 Min.",
+          "price": "180 €",
+          "introductoryPrice": "126 €"
+        },
+        {
+          "zone": "Teenager 14–18 Jahre: Klassische Bikinizone + Achseln",
+          "duration": "5 Min.",
+          "price": "50 €"
+        },
+        {
+          "zone": "Gesicht – 3 Gesichtsbereiche (Oberlippe, Kinn, 3. Zone nach Wahl)",
+          "duration": "5 Min.",
+          "price": "100 €",
+          "introductoryPrice": "70 €"
+        },
+        {
+          "zone": "Set 1 Classic – Achseln + klassische Bikinizone",
+          "duration": "5 Min.",
+          "price": "110 €",
+          "introductoryPrice": "77 €"
+        },
+        {
+          "zone": "Set 1 – Achseln + Bikini komplett",
+          "duration": "5 Min.",
+          "price": "170 €",
+          "introductoryPrice": "119 €"
+        },
+        {
+          "zone": "Set 2 Classic – Achseln + klassische Bikinizone + Unterschenkel",
+          "duration": "5 Min.",
+          "price": "200 €",
+          "introductoryPrice": "140 €"
+        },
+        {
+          "zone": "Set 2 – Achseln + Bikini komplett + Unterschenkel",
+          "duration": "5 Min.",
+          "price": "270 €",
+          "introductoryPrice": "189 €"
+        },
+        {
+          "zone": "Set 3 Classic – Achseln + klassische Bikinizone + Beine komplett",
+          "duration": "5 Min.",
+          "price": "270 €",
+          "introductoryPrice": "189 €"
+        },
+        {
+          "zone": "Set 3 – Achseln + Bikini komplett + Beine komplett",
+          "duration": "5 Min.",
+          "price": "340 €",
+          "introductoryPrice": "238 €"
+        },
+        {
+          "zone": "Set 4 – Achseln + Bikini komplett + Beine komplett + Arme komplett",
+          "duration": "5 Min.",
+          "price": "450 €",
+          "introductoryPrice": "315 €"
+        },
+        {
+          "zone": "Ganzkörper",
+          "duration": "5 Min.",
+          "price": "600 €",
+          "introductoryPrice": "420 €"
+        }
+      ]
+    },
+    {
+      "name": "Einzelzonen für Männer",
+      "treatments": [
+        {
+          "zone": "Oberlippe / Wangen / Koteletten / Stirn",
+          "duration": "5 Min.",
+          "price": "60 €",
+          "introductoryPrice": "42 €"
+        },
+        {
+          "zone": "Kinn / Hals / Achseln / Brust / Klassische Bikinizone",
+          "duration": "5 Min.",
+          "price": "70 €",
+          "introductoryPrice": "49 €"
+        },
+        {
+          "zone": "Unterarme / Oberarme",
+          "duration": "5 Min.",
+          "price": "80 €",
+          "introductoryPrice": "56 €"
+        },
+        {
+          "zone": "Bauch / Rücken oben / Rücken unten",
+          "duration": "5 Min.",
+          "price": "90 €",
+          "introductoryPrice": "63 €"
+        },
+        {
+          "zone": "Waden (inkl. Knie) / Oberschenkel (inkl. Knie)",
+          "duration": "5 Min.",
+          "price": "110 €",
+          "introductoryPrice": "77 €"
+        }
+      ]
+    },
+    {
+      "name": "Paketangebote für Männer",
+      "treatments": [
+        {
+          "zone": "Arme komplett (inkl. Finger)",
+          "duration": "5 Min.",
+          "price": "135 €",
+          "introductoryPrice": "95 €"
+        },
+        {
+          "zone": "Intim komplett (inkl. Pofalte) / Beine komplett",
+          "duration": "5 Min.",
+          "price": "200 €",
+          "introductoryPrice": "140 €"
+        },
+        {
+          "zone": "Gesicht – 3 Gesichtsbereiche (Oberlippe, Kinn, Wangen)",
+          "duration": "5 Min.",
+          "price": "135 €",
+          "introductoryPrice": "94,50 €"
+        },
+        {
+          "zone": "Bart + Halskontur + Achseln",
+          "duration": "5 Min.",
+          "price": "170 €",
+          "introductoryPrice": "119 €"
+        },
+        {
+          "zone": "Set 1 – Achseln + Intim komplett",
+          "duration": "5 Min.",
+          "price": "200 €",
+          "introductoryPrice": "140 €"
+        },
+        {
+          "zone": "Set 2 – Achseln + Brust + Bauch",
+          "duration": "5 Min.",
+          "price": "220 €",
+          "introductoryPrice": "154 €"
+        },
+        {
+          "zone": "Set 2+ – Achseln + Intim komplett + Brust + Bauch",
+          "duration": "5 Min.",
+          "price": "390 €",
+          "introductoryPrice": "273 €"
+        },
+        {
+          "zone": "Set 3 – Achseln + Brust + Bauch + Rücken komplett",
+          "duration": "5 Min.",
+          "price": "370 €",
+          "introductoryPrice": "259 €"
+        },
+        {
+          "zone": "Set 3+ – Achseln + Intim komplett + Brust + Bauch + Rücken komplett",
+          "duration": "5 Min.",
+          "price": "500 €",
+          "introductoryPrice": "350 €"
+        },
+        {
+          "zone": "Ganzkörper",
+          "duration": "5 Min.",
+          "price": "750 €",
+          "introductoryPrice": "525 €"
+        }
+      ]
+    }
+  ]
+},
   {
     id: "manicure",
     title: "Maniküre/Fußpflege",
@@ -438,6 +454,10 @@ const categories: Category[] = [
   },
 ];
 const icons: Record<string, string> = {
+  Einzelzonen: "special.png",
+  "Einzelzonen für Männer": "special.png",
+  Paketangebote: "body.png",
+  "Paketangebote für Männer": "body.png",
   Gesicht: "face.png",
   Körper: "body.png",
   Intimbereich: "intimate.png",
@@ -445,18 +465,7 @@ const icons: Record<string, string> = {
   Spezialzonen: "special.png",
   Gesichtsbehandlungen: "face.png",
 };
-const desktopGroups = (category: Category): Group[] =>
-  category.id === "laser"
-    ? [
-        {
-          name: "Einzelzonen",
-          treatments: category.groups
-            .slice(0, 4)
-            .flatMap((group) => group.treatments),
-        },
-        ...category.groups.slice(4),
-      ]
-    : category.groups;
+
 ---
 
 <section class="treatments" id="treatments">
@@ -500,12 +509,11 @@ const desktopGroups = (category: Category): Group[] =>
       >
         {category.id === "laser" && (
           <p class="price-note">
-            Preise und Dauer laut Designvorlage; Paketangebote sind vorläufig. Verbindliche
-            Preise finden Sie bei der Online-Buchung.
+            Preise und Behandlungsdauer sind vorläufig. Verbindliche Informationen finden Sie bei der Online-Buchung.
           </p>
         )}
         {[
-          { className: "desktop-groups", groups: desktopGroups(category) },
+          { className: "desktop-groups", groups: category.groups },
           { className: "compact-groups", groups: category.groups },
         ].map((layout) => (
           <div class={layout.className}>
@@ -544,8 +552,7 @@ const desktopGroups = (category: Category): Group[] =>
                       "price-table",
                       {
                         "with-intro":
-                          category.id === "laser" &&
-                          group.name === "Einzelzonen",
+                          category.id === "laser" && layout.className === "desktop-groups",
                       },
                     ]}
                   >
@@ -553,15 +560,13 @@ const desktopGroups = (category: Category): Group[] =>
                       <tr>
                         <th scope="col">Zone</th>
                         <th scope="col">Dauer</th>
-                        {category.id === "laser" &&
-                          group.name === "Einzelzonen" && (
+                        {category.id === "laser" && layout.className === "desktop-groups" && (
                             <th class="intro-price" scope="col">
                               Preis für 1. Termin (-30%)
                             </th>
                           )}
                         <th scope="col">
-                          {category.id === "laser" &&
-                          group.name === "Einzelzonen"
+                          {category.id === "laser" && layout.className === "desktop-groups"
                             ? "Einzelpreis"
                             : "Preis"}
                         </th>
@@ -575,8 +580,7 @@ const desktopGroups = (category: Category): Group[] =>
                         <tr>
                           <td>{item.zone}</td>
                           <td>{item.duration}</td>
-                          {category.id === "laser" &&
-                            group.name === "Einzelzonen" && (
+                          {category.id === "laser" && layout.className === "desktop-groups" && (
                               <td class="intro-price">
                                 {item.introductoryPrice || "–"}
                               </td>
@@ -872,6 +876,9 @@ const desktopGroups = (category: Category): Group[] =>
   }
   .price-table.with-intro th:last-child {
     width: 20%;
+  }
+  .price-table tbody tr + tr td {
+    border-top: 1px solid #f5efed;
   }
   .price-table td:last-child {
     text-align: right;

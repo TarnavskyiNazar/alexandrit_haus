@@ -25,23 +25,14 @@ const reviews = [
     avatar: `${iconPath}/anna-avatar.svg`,
     text: "Sehr angenehme Atmosphäre und eine freundliche Beratung. Ich habe mich während der Behandlung gut aufgehoben gefühlt.",
   },
-  {
-    name: "Lisa S.",
-    initials: "LS",
-    date: "vor 1 Woche",
-    rating: 5,
-    avatar: "",
-    text: "Ich bin sehr zufrieden mit dem Ergebnis! Die Beratung war herzlich und professionell. Das Team hat sich viel Zeit genommen und ich habe mich rundum wohlgefühlt.",
-  },
-  {
-    name: "Anna M.",
-    initials: "AM",
-    date: "vor 2 Wochen",
-    rating: 5,
-    avatar: `${iconPath}/anna-avatar.svg`,
-    text: "Sehr angenehme Atmosphäre und eine freundliche Beratung. Ich habe mich während der Behandlung gut aufgehoben gefühlt.",
-  },
+
 ];
+
+function previewText(text: string, limit = 150) {
+  if (text.length <= limit) return text;
+  const boundary = text.lastIndexOf(" ", limit);
+  return (boundary > 0 ? text.slice(0, boundary) : text.slice(0, limit)) + "…";
+}
 ---
 
 <section class="bewertungen" id="bewertungen" aria-labelledby="reviews-title">
@@ -87,7 +78,7 @@ const reviews = [
     </div>
 
     <div class="reviews-list" tabindex="0" aria-label="Kundenbewertungen">
-      {reviews.map((review) => (
+      {reviews.map((review, index) => (
         <article class="review-card">
           <div class="review-header">
             <div class="review-avatar">
@@ -113,7 +104,12 @@ const reviews = [
             ))}
           </div>
 
-          <p class="review-text">{review.text}</p>
+          <p class="review-text" id={`review-text-${index}`} data-full={review.text} data-preview={previewText(review.text)}>{review.text}</p>
+          {review.text.length > 150 && (
+            <button class="review-toggle" type="button" hidden aria-expanded="false" aria-controls={`review-text-${index}`} aria-label="Bewertung vollständig lesen">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          )}
         </article>
       ))}
     </div>
@@ -153,6 +149,18 @@ const reviews = [
 
     if (!list || !prev || !next || !pagination) return;
 
+    section.querySelectorAll<HTMLButtonElement>(".review-toggle").forEach((button) => {
+      const paragraph = button.closest(".review-card")?.querySelector<HTMLElement>(".review-text");
+      if (!paragraph) return;
+      paragraph.textContent = paragraph.dataset.preview ?? "";
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        paragraph.textContent = expanded ? paragraph.dataset.preview ?? "" : paragraph.dataset.full ?? "";
+        button.setAttribute("aria-expanded", String(!expanded));
+        button.setAttribute("aria-label", expanded ? "Bewertung vollständig lesen" : "Bewertung einklappen");
+      });
+    });
     let positions: number[] = [];
 
     function getScrollStep() {
@@ -374,6 +382,8 @@ const reviews = [
     margin-bottom: 12px;
   }
 
+  .reviews-navigation[hidden] { display: none; }
+
   .reviews-arrow {
     display: flex;
     align-items: center;
@@ -415,7 +425,7 @@ const reviews = [
 
   .reviews-list {
     display: flex;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 24px;
 
     min-width: 0;
@@ -441,7 +451,7 @@ const reviews = [
 
     flex: 0 0 calc((100% - 48px) / 3);
     min-width: 0;
-    min-height: 250px;
+    min-height: 260px;
     padding: 16px;
 
     border: 1px solid #d8c6c6;
@@ -523,6 +533,24 @@ const reviews = [
     color: var(--color-text, #65464a);
     overflow-wrap: break-word;
   }
+
+  .review-toggle {
+    align-self: flex-end;
+    margin-top: auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+    border: 0;
+    background: transparent;
+    color: #a96075;
+    cursor: pointer;
+  }
+  .review-toggle[hidden] { display: none; }
+  .review-toggle svg { width: 20px; height: 20px; }
+  .review-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .review-toggle:focus-visible { outline: 2px solid #87495e; }
 
   /* PAGINATION */
 
