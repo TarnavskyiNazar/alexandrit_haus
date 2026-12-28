@@ -101,9 +101,14 @@ const preparationGroups = [
 
     <!-- CARDS -->
 
+    <div class="preparation-tabs" role="group" aria-label="Behandlungsphase">
+      {preparationGroups.map((group, index) => (
+        <button type="button" data-preparation-tab={index} aria-pressed={index === 0} aria-controls={`preparation-panel-${index}`}>{group.title}</button>
+      ))}
+    </div>
     <div class="preparation-grid">
-      {preparationGroups.map((group) => (
-        <article class="preparation-card">
+      {preparationGroups.map((group, index) => (
+        <article class="preparation-card" id={`preparation-panel-${index}`} data-preparation-panel={index}>
           <!-- CARD HEADING -->
 
           <div class="card-heading">
@@ -216,6 +221,19 @@ const preparationGroups = [
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('.preparation-section').forEach(section => {
+    const buttons = section.querySelectorAll<HTMLButtonElement>('[data-preparation-tab]');
+    const panels = section.querySelectorAll<HTMLElement>('[data-preparation-panel]');
+    function select(index: number) {
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel, i) => panel.classList.toggle('is-inactive', i !== index));
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+    select(0);
+    section.classList.add('tabs-ready');
+  });
+</script>
 <style>
   /* =========================
        DESKTOP
@@ -798,5 +816,21 @@ const preparationGroups = [
       background-size: 135% auto;
       background-position: center calc(100% + 45px);
     }
+  }
+  .preparation-tabs { display: none; }
+  @media (max-width: 700px) {
+    .preparation-section { background-position: right top; }
+    .tabs-ready .preparation-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .preparation-tabs button { border: 1px solid #eed9d9; border-radius: 50px; background: white; color: var(--color-text); padding: 8px 14px; min-height: 36px; font-size: 13px; }
+    .preparation-tabs button[aria-pressed="true"] { background: var(--color-rose-hover, #a96075); color: white; border-color: transparent; }
+    .tabs-ready .preparation-card.is-inactive { display: none; }
+    .preparation-grid .preparation-card { min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; gap: 10px; }
+    .heading-icon, .tabs-ready .card-heading-text h3 { display: none; }
+    .card-heading-text p { font-size: 13px; font-weight: 400; }
+    .recommendations { gap: 10px; }
+    .recommendation { background: white; border: 1px solid #eed9d9; border-radius: 8px; padding: 12px 10px; align-items: center; }
+    .recommendation-text h4 { font-size: 13px; line-height: 1.4; }
+    .recommendation-text p { font-size: 12px; line-height: 1.4; }
+    .recommendation-icon { border: 0; }
   }
 </style>

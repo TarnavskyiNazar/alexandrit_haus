@@ -1,6 +1,9 @@
 ---
-const bookingUrl = "https://alexandrithaus.sviigo.site";
-const whatsappUrl = "https://wa.me/4916097759517";
+const whatsappMessage = `Guten Tag!
+Ich interessiere mich für Ihre Behandlungen und hätte gerne eine persönliche Beratung.
+Könnten Sie mir bitte weitere Informationen zu den Behandlungsmöglichkeiten und Preisen geben?
+Vielen Dank! Ich freue mich auf Ihre Rückmeldung.`;
+const whatsappUrl = `https://wa.me/4916097759517?text=${encodeURIComponent(whatsappMessage)}`;
 
 const contraindications = [
   "Bei bestimmten Hauterkrankungen oder akuten Hautentzündungen",
@@ -75,12 +78,12 @@ const contraindications = [
           <!-- TABLET / MOBILE BUTTON -->
 
           <a
-            href={bookingUrl}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="consultation-button booking-button"
           >
-            BERATUNGSTERMIN BUCHEN
+            BERATUNG PER WHATSAPP
             <svg viewBox="0 0 25 25" fill="none" aria-hidden="true">
               <path
                 d="M3 12.5H21M14 5.5L21 12.5L14 19.5"
@@ -539,10 +542,7 @@ const contraindications = [
   @media (max-width: 700px) {
     .treatment-notes {
       padding: 20px 20px 30px;
-      background-image: url("/images/preparation/gold-wave.svg"), url("/images/preparation/gold-wave.svg");
-      background-repeat: no-repeat;
-      background-size: 115% auto, 115% auto;
-      background-position: center top, center bottom;
+      background-image: none;
     }
 
     .notes-inner {
@@ -617,11 +617,18 @@ const contraindications = [
     }
 
     .booking-button {
+      background: #fff;
+      color: var(--color-rose-hover, #a96075);
+      border: 1px solid var(--color-rose, #c27e8f);
       min-height: 46px;
       padding: 10px 12px;
 
       font-size: 13px;
       letter-spacing: 1.3px;
+    }
+
+    .booking-button:hover, .booking-button:active {
+      background: #fff3f1;
     }
 
     .booking-button svg {

@@ -1,446 +1,94 @@
 ---
-const iconPath = "/images/faq";
-
 const questions = [
-  {
-    question: "Ist die Laserhaarentfernung schmerzhaft?",
-    answer: [
-      "Dank der modernen Moveo-Technologie und Kontaktkühlung kann die Behandlung besonders schonend durchgeführt werden.",
-      "Das individuelle Empfinden kann je nach Hauttyp und Behandlungszone unterschiedlich sein.",
-    ],
-  },
-  {
-    question: "Wie viele Behandlungen benötige ich?",
-    answer: [
-      "In der Regel sind 6–10 Behandlungen erforderlich, um ein langanhaltendes und sichtbares Ergebnis zu erzielen.",
-      "Die genaue Anzahl hängt von verschiedenen Faktoren ab, z. B. vom Haut- und Haartyp, der behandelten Körperzone, dem Haarwachstumszyklus und individuellen hormonellen Einflüssen.",
-    ],
-    note: "Nach der ersten Behandlung kann bereits eine Reduktion des Haarwuchses spürbar sein.",
-  },
-  {
-    question: "Sind die Haare danach für immer weg?",
-    answer: [
-      "Die Laser-Haarentfernung ermöglicht eine langfristige Reduktion des Haarwachstums.",
-      "Je nach individuellen Faktoren können weitere Auffrischungsbehandlungen erforderlich sein.",
-    ],
-  },
-  {
-    question: "Wann sehe ich die ersten Ergebnisse?",
-    answer: [
-      "Erste Veränderungen können bereits nach der ersten Behandlung sichtbar werden.",
-      "Wann Ergebnisse sichtbar werden, hängt von der behandelten Zone und individuellen Faktoren ab.",
-    ],
-  },
-  {
-    question: "Ist die Behandlung sicher?",
-    answer: [
-      "Vor jeder Behandlung werden Ihr Hauttyp und Ihre individuellen Voraussetzungen berücksichtigt.",
-      "Bitte beachten Sie unsere Empfehlungen zur Vorbereitung und Nachsorge.",
-    ],
-  },
+  { question: "Ist die Laserhaarentfernung schmerzhaft?", answer: "Dank der Moveo-Technologie, der integrierten Kontaktkühlung und unserer Behandlungstechnik ist die Laserhaarentfernung für die meisten unserer Kundinnen und Kunden nahezu schmerzfrei, auch in empfindlichen Körperbereichen. Je nach persönlichem Empfinden können leichte Wärme oder ein leichtes Kribbeln spürbar sein." },
+  { question: "Wann sehe ich die ersten Ergebnisse?", answer: "Erste Ergebnisse können bereits nach der ersten Behandlung sichtbar werden. In der Regel beginnen die behandelten Haare nach etwa 10–14 Tagen auszufallen. Im Laufe der Behandlungen werden die nachwachsenden Haare zunehmend feiner und weniger." },
+  { question: "Wie viele Behandlungen benötige ich?", answer: "In der Regel empfehlen wir 6–10 Behandlungen. Da sich die Haare in unterschiedlichen Wachstumsphasen befinden, sind mehrere Sitzungen notwendig. Die genaue Anzahl hängt von der Haarstruktur, der Körperzone, hormonellen Einflüssen und individuellen Faktoren ab." },
+  { question: "Ist die Laserhaarentfernung dauerhaft?", answer: "Die Laserhaarentfernung ermöglicht eine langfristige und deutliche Reduktion des Haarwachstums. Je nach individuellen und hormonellen Faktoren können gelegentliche Auffrischungsbehandlungen sinnvoll sein, um das Ergebnis langfristig zu erhalten." },
+  { question: "In welchen Abständen finden die Behandlungen statt?", answer: "Bei Körperzonen beginnen wir in der Regel mit einem Abstand von etwa 6 Wochen und verlängern diesen im Laufe der Behandlung auf 8–10 Wochen. Im Gesicht beträgt der Abstand meist etwa 4 Wochen. Die Behandlungsintervalle werden individuell angepasst." },
+  { question: "Für welche Haut- und Haartypen geeignet?", answer: "Unser Alexandrit-Laser mit Moveo-Technologie ermöglicht die Behandlung verschiedener Hauttypen und pigmentierter Haare. Entscheidend ist unter anderem der Melaningehalt im Haar. Bei sehr hellen, weißen, grauen oder bestimmten rötlichen Haaren kann die Elektroepilation eine geeignete Alternative sein, die wir ebenfalls in unserem Studio anbieten." },
+  { question: "Kann ich mich auch im Sommer lasern lassen?", answer: "Ja, eine Laserhaarentfernung ist grundsätzlich auch im Sommer möglich. Wichtig sind ein konsequenter Sonnenschutz und die Vermeidung intensiver Sonneneinstrahlung. Bei frischer Bräunung oder Sonnenbrand muss die Behandlung gegebenenfalls verschoben werden." },
+  { question: "Hilft es bei eingewachsenen Haaren?", answer: "Durch die langfristige Reduktion des Haarwachstums und die dadurch seltener notwendige Rasur können eingewachsene Haare, Rasurbrand und rasurbedingte Hautreizungen deutlich reduziert werden." },
 ];
-const desktopQuestions = [0, 3, 2, 1, 4].map((index) => questions[index]);
-const responsiveQuestions = [
-  { ...questions[1], question: "Wie viele Behandlungen sind notwendig?" },
-  { ...questions[0], question: "Ist die Behandlung schmerzhaft?" },
-  { ...questions[4], question: "Ist die Laser-Haarentfernung sicher?" },
-  { ...questions[2], question: "Wie lange hält das Ergebnis?" },
-];
+const message = "Guten Tag!\nIch interessiere mich für Ihre Behandlungen und hätte gerne eine persönliche Beratung.\nKönnten Sie mir bitte weitere Informationen zu den Behandlungsmöglichkeiten und Preisen geben?\nVielen Dank! Ich freue mich auf Ihre Rückmeldung.";
+const whatsappUrl = `https://wa.me/4916097759517?text=${encodeURIComponent(message)}`;
 ---
-
 <section class="faq-section" id="faq" aria-labelledby="faq-title">
   <div class="faq-inner">
-    <h2 id="faq-title">FAQ</h2>
-
-    {[
-      { items: desktopQuestions, variant: "desktop" },
-      { items: responsiveQuestions, variant: "responsive" },
-    ].map(({ items, variant }) => (
-    <div class:list={["faq-list", `faq-list--${variant}`]}>
-      {items.map((item, index) => (
-        <details class="faq-item" open={index === 0}>
+    <p class="faq-label">FAQ</p>
+    <h2 id="faq-title">Häufig gestellte Fragen zur<br class="desktop-break" /> Laserhaarentfernung</h2>
+    <div class="faq-list">
+      {questions.map((item, index) => (
+        <details class="faq-item" name="laser-faq" open={index === 0}>
           <summary>
-            <span class="faq-question">{item.question}</span>
-
-            <span class="faq-icon" aria-hidden="true">
-              <img class="icon-plus" src={`${iconPath}/plus.svg`} alt="" />
-
-              <img class="icon-minus" src={`${iconPath}/minus.svg`} alt="" />
-            </span>
+            <span>{item.question}</span>
+            <span class="faq-icon" aria-hidden="true"></span>
           </summary>
-
-          <div class="faq-answer">
-            {item.answer.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-
-            {variant === "responsive" && item.note && (
-              <div class="faq-note">
-                <img src={`${iconPath}/info.svg`} alt="" aria-hidden="true" />
-
-                <p>{item.note}</p>
-              </div>
-            )}
-          </div>
+          <div class="faq-answer"><p>{item.answer}</p></div>
         </details>
       ))}
     </div>
-    ))}
+    <aside class="faq-contact">
+      <h3><span class="contact-desktop">Noch Fragen? Wir sind für Sie da!</span><span class="contact-mobile">Noch Fragen haben?</span></h3>
+      <p>Gerne beantworten wir Ihre Fragen persönlich und helfen Ihnen, die passende Behandlung zu finden.</p>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="faq-whatsapp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-4Z"/><path d="M8 7.5c-1.6 1.2-.5 4 1.4 5.9s4.7 3 5.9 1.4l.7-1.1-2.7-1.4-1 1c-1.4-.7-2.3-1.6-3-3l1-1L9 6.8Z"/></svg>
+        BERATUNG PER WHATSAPP
+      </a>
+    </aside>
   </div>
 </section>
-
 <style>
-  /* =========================
-     DESKTOP
-     ========================= */
-
-  .faq-section {
-    width: 100%;
-    padding: 60px 40px;
-    background: var(--color-background, #fff9f5);
-    font-family: var(--font-body, "Manrope", sans-serif);
-    color: var(--color-heading, #250702);
-    scroll-margin-top: 100px;
-  }
-
-  .faq-inner {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  /* HEADING */
-
-  .faq-inner h2 {
-    margin: 0 0 30px;
-    font-family: var(--font-heading, "Prata", serif);
-    font-size: 64px;
-    font-weight: 400;
-    line-height: 1.2;
-    color: var(--color-heading, #250702);
-  }
-
-  /* FAQ LIST */
-
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .faq-list--responsive { display: none; }
-
-  .faq-list--desktop .faq-item:first-child { margin-bottom: 24px; }
-
-  /* FAQ ITEM */
-
-  .faq-item {
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-
-    border: 1px solid #87495e;
-    border-radius: 20px;
-    background: #ffffff;
-  }
-
-  /* QUESTION */
-
-  .faq-item summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-
-    min-height: 105px;
-    padding: 24px 30px;
-
-    background: #ffffff;
-    color: var(--color-heading, #250702);
-
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 1.4;
-    text-transform: uppercase;
-
-    cursor: pointer;
-    list-style: none;
-
-    transition: background 0.2s ease;
-  }
-
-  .faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq-item summary::marker {
-    content: "";
-  }
-
-  .faq-item summary:hover {
-    background: #fff2f2;
-  }
-
-  .faq-item[open] summary {
-    background: #ecd8d9;
-    border-bottom: 1px solid #eed9d9;
-  }
-
-  .faq-question {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-
-  /* PLUS AND MINUS ICONS */
-
-  .faq-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 35px;
-    height: 35px;
-    flex-shrink: 0;
-  }
-
-  .faq-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .icon-plus {
-    display: block;
-  }
-
-  .icon-minus {
-    display: none;
-  }
-
-  .faq-item[open] .icon-plus {
-    display: none;
-  }
-
-  .faq-item[open] .icon-minus {
-    display: block;
-  }
-
-  /* ANSWER */
-
-  .faq-answer {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    padding: 24px 30px;
-  }
-
-  .faq-answer > p {
-    margin: 0;
-
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 1.5;
-
-    color: var(--color-text, #65464a);
-  }
-
-  /* INFORMATION NOTE */
-
-  .faq-note {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 12px 16px;
-    border-radius: 8px;
-    background: #fcefed;
-  }
-
-  .faq-note img {
-    display: block;
-    width: 25px;
-    height: 25px;
-    flex-shrink: 0;
-    object-fit: contain;
-  }
-
-  .faq-note p {
-    margin: 0;
-    color: #87495e;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.5;
-  }
-
-  /* ACCESSIBILITY */
-
-  .faq-item summary:focus-visible {
-    outline: 2px solid #87495e;
-    outline-offset: -4px;
-    border-radius: 16px;
-  }
-
-  /* =========================
-     TABLET
-     ========================= */
-
+  .faq-section { padding: 60px 40px; background: #fcf5f3; color: var(--color-heading, #250702); font-family: var(--font-body, Manrope, sans-serif); scroll-margin-top: 100px; }
+  .faq-inner { max-width: 1200px; margin: 0 auto; }
+  .faq-label { margin: 0 0 10px; color: #947a43; font-size: 15px; letter-spacing: .2em; font-weight: 500; }
+  h2 { margin: 0 0 32px; font-family: var(--font-heading, Prata, serif); font-size: clamp(32px, 4vw, 56px); line-height: 1.22; font-weight: 400; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item { min-width: 0; border: 1px solid #d6c1c1; border-radius: 12px; overflow: hidden; background: #fff; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 76px; padding: 18px 24px; background: #ecd8d9; cursor: pointer; list-style: none; font-size: 20px; font-weight: 600; letter-spacing: .06em; line-height: 1.4; }
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { content: ""; }
+  summary:hover { background: #e7ced1; }
+  summary:focus-visible, .faq-whatsapp:focus-visible { outline: 2px solid #87495e; outline-offset: -3px; }
+  .faq-icon { position: relative; width: 22px; height: 22px; flex: 0 0 22px; color: #a96075; }
+  .faq-icon::before, .faq-icon::after { content: ""; position: absolute; background: currentColor; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .faq-icon::before { width: 18px; height: 1px; }
+  .faq-icon::after { width: 1px; height: 18px; }
+  details[open] .faq-icon::after { display: none; }
+  .faq-answer { padding: 20px 24px; border-top: 1px solid #eadcdb; }
+  .faq-answer p { margin: 0; font-size: 16px; line-height: 1.55; }
+  .faq-contact { margin-top: 42px; padding: 30px 36px; border-radius: 14px; background: #ecd8d9; }
+  .faq-contact h3 { margin: 0 0 16px; font-size: 22px; font-weight: 600; letter-spacing: .05em; }
+  .faq-contact p { margin: 0 0 22px; font-size: 16px; line-height: 1.5; }
+  .faq-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 24px; border: 1px solid #a68e8e; border-radius: 50px; background: white; color: #250702; font-size: 13px; font-weight: 500; text-decoration: none; }
+  .faq-whatsapp:hover { background: #fff2f2; }
+  .contact-mobile { display: none; }
   @media (max-width: 1100px) {
-    .faq-list--desktop { display: none; }
-    .faq-list--responsive { display: flex; }
-    .faq-item[open] summary { background: #fff2f2; }
-    .faq-section {
-      background-image: url("/images/preparation/gold-wave.svg");
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: 100% auto;
-    }
-
-    .faq-section {
-      padding: 40px 32px;
-    }
-
-    .faq-inner h2 {
-      margin-bottom: 15px;
-
-      font-family: var(--font-body, "Manrope", sans-serif);
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 1.3;
-    }
-
-    .faq-list {
-      gap: 10px;
-    }
-
-    .faq-item {
-      border: 1px solid #eed9d9;
-      border-radius: 16px;
-    }
-
-    .faq-item summary {
-      min-height: 46px;
-      padding: 9px 14px;
-      gap: 12px;
-
-      font-size: 14px;
-      font-weight: 500;
-      text-transform: none;
-    }
-
-    .faq-icon {
-      width: 28px;
-      height: 28px;
-    }
-
-    .faq-answer {
-      gap: 10px;
-      padding: 12px 14px 14px;
-    }
-
-    .faq-answer > p {
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .faq-note {
-      padding: 9px 10px;
-      gap: 8px;
-    }
-
-    .faq-note p {
-      font-size: 12px;
-      line-height: 1.4;
-    }
+    .faq-section { padding: 40px 30px; }
+    h2 { font-size: 38px; margin-bottom: 24px; }
+    summary { min-height: 54px; font-size: 16px; padding: 12px 16px; letter-spacing: 0; }
+    .faq-answer { padding: 14px 16px; }
+    .faq-answer p { font-size: 14px; }
+    .faq-contact { padding: 24px; margin-top: 24px; }
   }
-
-  /* =========================
-     MOBILE
-     ========================= */
-
   @media (max-width: 700px) {
-    .faq-section {
-      background-image: none;
-      padding: 20px;
-    }
-
-    .faq-inner {
-      max-width: 100%;
-    }
-
-    .faq-inner h2 {
-      margin-bottom: 12px;
-      font-size: 24px;
-      line-height: 1.3;
-    }
-
-    .faq-list {
-      gap: 9px;
-    }
-
-    .faq-item summary {
-      min-height: 44px;
-      padding: 8px 10px;
-      gap: 8px;
-
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .faq-icon {
-      width: 28px;
-      height: 28px;
-    }
-
-    .faq-answer {
-      padding: 12px 10px;
-      gap: 10px;
-    }
-
-    .faq-answer > p {
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .faq-note {
-      padding: 8px;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
-    .faq-note img {
-      width: 25px;
-      height: 25px;
-    }
-
-    .faq-note p {
-      font-size: 11px;
-      line-height: 1.5;
-    }
-  }
-
-  /* =========================
-     SMALL MOBILE
-     ========================= */
-
-  @media (max-width: 360px) {
-    .faq-section {
-      padding-inline: 12px;
-    }
-
-    .faq-item summary {
-      font-size: 13px;
-    }
-
-    .faq-answer > p {
-      font-size: 12px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .faq-item summary {
-      transition: none;
-    }
+    .faq-section { padding: 28px 20px; }
+    .faq-label { font-size: 11px; margin-bottom: 6px; }
+    h2 { font-size: 27px; line-height: 1.25; margin-bottom: 20px; }
+    .desktop-break { display: none; }
+    .faq-list { gap: 10px; }
+    .faq-item { border-radius: 8px; border-color: #eadcdb; }
+    summary { min-height: 44px; padding: 10px 12px; font-size: 13px; font-weight: 500; background: #fff; gap: 8px; }
+    details[open] summary { background: #fff0ef; }
+    .faq-icon { width: 18px; height: 18px; flex-basis: 18px; }
+    .faq-icon::before { width: 14px; }
+    .faq-icon::after { height: 14px; }
+    .faq-answer { padding: 12px; }
+    .faq-answer p { font-size: 13px; line-height: 1.5; color: var(--color-text, #65464a); }
+    .faq-contact { margin-top: 24px; padding: 20px 16px; background: #49353c; color: #fff9f5; border-radius: 8px; }
+    .faq-contact h3 { font-family: var(--font-heading, Prata, serif); font-size: 25px; font-weight: 400; letter-spacing: 0; margin-bottom: 14px; }
+    .faq-contact p { font-size: 13px; color: #e8dadd; margin-bottom: 32px; }
+    .contact-desktop { display: none; }
+    .contact-mobile { display: inline; }
+    .faq-whatsapp { display: flex; width: 100%; color: #87495e; padding: 10px 12px; font-size: 12px; }
   }
 </style>

@@ -118,8 +118,8 @@ const offers = [
       </h2>
 
       <p>
-        Kombiniere mehrere Behandlungszonen in einem Paket und profitiere von
-        attraktiven Paketpreisen.
+        <span class="intro-desktop">Kombiniere mehrere Behandlungszonen in einem Paket und profitiere von attraktiven Paketpreisen.</span>
+        <span class="intro-mobile">Spare Zeit und profitiere von attraktiven Paketpreisen.</span>
       </p>
 
       <a
@@ -163,7 +163,7 @@ const offers = [
               <span
                 class:list={["offer-badge", { "badge-hidden": !offer.popular }]}
               >
-                {offer.badge}
+                <span class="badge-desktop">{offer.badge}</span><span class="badge-mobile">BELIEBT</span>
               </span>
 
               <div class="offer-description">
@@ -209,12 +209,10 @@ const offers = [
     <!-- MOBILE CTA -->
 
     <a
-      href={bookingUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      href="#treatments"
       class="offers-all"
     >
-      ALLE PAKETE ANSEHEN
+      ALLE PREISE AUF EINEN BLICK
       <svg
         width="18"
         height="18"
@@ -1036,4 +1034,35 @@ const offers = [
   @media (max-width: 1100px) {
     .offer-prices small { font-size: 10px; }
   }
+
+  .badge-mobile, .intro-mobile { display: none; }
+  @media (max-width: 700px) {
+    .badge-desktop, .intro-desktop { display: none; }
+    .badge-mobile, .intro-mobile { display: inline; }
+    .offers-inner { gap: 12px; }
+    .offers-intro p { display: block; margin: 6px 0 0; font-size: 12px; line-height: 1.4; }
+    .offers-label { color: #a48749; }
+    .offers-list { padding: 2px; gap: 12px; }
+    .offer-card { grid-template-columns: minmax(0, 33%) minmax(0, 1fr); align-items: stretch; gap: 8px; padding: 8px; min-height: 174px; border-radius: 20px; }
+    .offer-image { width: 100%; height: auto; min-height: 150px; position: relative; border-radius: 12px; }
+    .offer-image img { position: absolute; inset: 0; }
+    .offer-info { min-height: 0; gap: 5px; }
+    .offer-badge { font-size: 9px; height: 16px; }
+    .offer-description h3 { font-family: var(--font-heading); font-weight: 400; font-size: 17px; letter-spacing: 0; line-height: 1.25; }
+    .offer-description p { color: var(--color-text); font-size: 11px; letter-spacing: 0; line-height: 1.35; }
+    .offer-bottom { flex-direction: column; align-items: stretch; gap: 5px; }
+    .offer-prices { flex-direction: row-reverse; align-items: baseline; justify-content: space-between; gap: 4px; }
+    .offer-prices small { font-size: 10px; }
+    .offer-price { font-size: 16px; }
+    .offer-booking { width: 100%; min-height: 34px; height: auto; font-size: 13px; }
+    .offers-navigation { margin-top: 6px; }
+    .offers-navigation button { width: 30px; height: 30px; }
+    .offers-all { background: transparent; color: #92733d; justify-content: flex-start; padding: 0; margin: 0; font-size: 12px; letter-spacing: 1px; }
+    .offers-all:hover, .offers-all:active { background: transparent; color: var(--color-rose-hover); }
+  }
+  @media (max-width: 360px) {
+    .offer-description h3 { font-size: 15px; }
+    .offer-prices { flex-wrap: wrap; }
+  }
+
 </style>
